@@ -33,6 +33,11 @@ const rep = (src, a, b) => src.replace(a, () => b);
 // ── 1. src/channels/whatsapp.ts ──────────────────────────────────────────────
 (function patchWhatsapp() {
   const FILE = 'src/channels/whatsapp.ts';
+  if (!fs.existsSync(FILE)) {
+    console.log(`  \x1b[33m⚠\x1b[0m  ${FILE} not found — WhatsApp channel not installed yet.`);
+    console.log(`     Install it with /add-whatsapp, then re-run this script to add STT.`);
+    return;
+  }
   let src = read(FILE);
   if (src.includes('transcribeAudio')) { ok(`already patched: ${FILE}`); return; }
   info(`patching ${FILE}...`);
