@@ -17,10 +17,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/deBilla/nanoclaw-voice/main/
 
 That's it. The script:
 1. Copies the voice MCP tool into your agent container
-2. Patches WhatsApp adapter to auto-transcribe voice notes
-3. Wires Kokoro TTS into the agent environment
-4. Starts Whisper + Kokoro as Docker sidecars
-5. Rebuilds and restarts NanoClaw
+2. Patches NanoClaw source files (with anchor verification — fails clearly if your version differs)
+3. Adds voice instructions to your agent group CLAUDE.local.md files
+4. Wires Kokoro TTS into the agent environment
+5. Starts Whisper + Kokoro as Docker sidecars
+6. Rebuilds and restarts NanoClaw
 
 ## How it works
 
@@ -47,6 +48,10 @@ Change `TTS_VOICE` in your `.env` and restart NanoClaw:
 | `am_michael` | American male, deep |
 | `bf_emma` | British female |
 | `bm_george` | British male |
+
+## TTS model
+
+Change `TTS_MODEL` in your `.env` to use a different backend model name. Default: `kokoro`. Only relevant if you swap the Kokoro sidecar for a different OpenAI-compatible TTS server.
 
 ## Whisper model size
 

@@ -53,7 +53,7 @@ async function synthesize(text: string): Promise<Buffer | null> {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'kokoro',
+          model: process.env.TTS_MODEL ?? 'kokoro',
           voice: process.env.TTS_VOICE ?? 'af_heart',
           input: text.slice(0, 4096),
           response_format: 'mp3',
