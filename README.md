@@ -1,6 +1,6 @@
 # nanoclaw-voice
 
-Voice support for [NanoClaw](https://github.com/nanoclaw) — one command adds full STT + TTS to your agent.
+Voice support for [NanoClaw](https://github.com/qwibitai/nanoclaw) — one command adds full STT + TTS to your agent.
 
 - **STT**: Incoming WhatsApp voice notes are automatically transcribed by a local [Whisper](https://github.com/openai/whisper) sidecar before reaching the agent. No API key needed.
 - **TTS**: Agents reply with natural-sounding audio via a local [Kokoro](https://github.com/remsky/kokoro-fastapi) sidecar. No API key needed.
